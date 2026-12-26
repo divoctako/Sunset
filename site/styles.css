@@ -662,10 +662,12 @@ body { background:var(--cream) }
   width:min(89%,1520px); margin:auto; display:grid; grid-template-columns:1fr 1fr;
   align-items:center; min-height:100svh; padding:clamp(120px,10vw,180px) 0 max(90px,8vw);
 }
-.pitch { position:relative; z-index:1; min-width:0 }
+.pitch { position:relative; z-index:1; min-width:0; width:100%; container-type:inline-size }
 .pitch h1 {
-  font:800 min(11.7vw,199px)/.8 "Bricolage Grotesque",sans-serif;
-  letter-spacing:-.027em; color:var(--orange); margin:0 0 .2em -.035em;
+  font:800 min(9vw,160px)/.94 "Lazydog","Lazy Dog","Inter",sans-serif;
+  font-size:min(21cqi,160px);
+  letter-spacing:-.04em; color:var(--orange); margin:0 0 .24em;
+  white-space:normal; overflow-wrap:normal; word-break:normal;
 }
 .pitch p:first-of-type { font:700 min(3.15vw,54px)/1.12 var(--font-display); letter-spacing:-.025em }
 .pitch p+p { font:600 clamp(17px,1.55vw,25px)/1.5 var(--font); max-width:20em; margin:16px 0 22px; text-wrap:balance }
@@ -767,7 +769,7 @@ body { background:var(--cream) }
 .footer-line { max-width:none; text-align:left }
 @media(max-width:767px) {
   .opening { padding:102px 0 88px; gap:26px; grid-template-columns:100%; justify-items:center; text-align:center; min-height:auto }
-  .pitch h1 { font-size:clamp(58px,18vw,96px); max-width:4.6em; margin:0 auto 14px }
+  .pitch h1 { font-size:clamp(38px,16vw,88px); font-size:clamp(38px,18cqi,88px); max-width:5em; margin:0 auto 14px }
   .pitch p:first-of-type { font-size:clamp(22px,6.8vw,35px) }
   .pitch p+p { font-size:16px; margin:10px auto 14px }
   .portrait { width:min(84%,365px) }
