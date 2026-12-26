@@ -62,7 +62,7 @@ document.fonts.ready.then(() => {
     // A short, bounded burst around the selected action.
     document.addEventListener('click', event => {
       if (!event.detail || !event.target.closest('.flv-chip,.fab-toggle,.cta,.pcard,.nav-toggle')) return;
-      const colors = ['#f6861a', '#ffcf50', '#e87165', '#72331c'];
+      const colors = ['var(--orange)', 'var(--cream)', 'var(--orange-deep)', 'var(--white)'];
       for (let i = 0; i < 12; i++) {
         const piece = document.createElement('i');
         piece.className = 'sugar';
@@ -97,7 +97,7 @@ document.fonts.ready.then(() => {
     });
     gsap.from('.pm-th', {
       scrollTrigger: { trigger: '.pmap', start: 'top 85%' },
-      drawSVG: 0, stroke: '#a94700', duration: 1.8
+      drawSVG: 0, stroke: getComputedStyle(document.documentElement).getPropertyValue('--orange-deep').trim(), duration: 1.8
     });
     gsap.to('.melt path', {
       scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'top 35%', scrub: true },
