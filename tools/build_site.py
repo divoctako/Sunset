@@ -1,4 +1,4 @@
-"""Render site/index.html from src/index.template.html.
+"""Render the main site and the standalone two-scene study from src/*.template.html.
 
 Every visible string comes from source-extracted/website-copy-verbatim.json,
 inserted exactly (only HTML-escaped). Placeholders:
@@ -175,11 +175,38 @@ def scoop_photo(code, cls):
             f'<img class="{cls}" src="assets/flavors/{code}.png" alt="" width="400" height="400" loading="lazy" decoding="async"></picture>')
 
 
-def flavors(_):
+def tasting_reel(best, by_code):
+    colors = {
+        "ptm": "#C9D3DE", "hon": "#F3E3B8", "sck": "#F6CFC4", "mk": "#F7F1E3",
+        "dc": "#3E2A22", "bn": "#EBCB8F", "rum": "#DCC7AE", "pis": "#D5DDA6",
+        "bis": "#D9AE78", "scc": "#E6BC85", "strpf": "#F2907C", "org": "#FFB347",
+    }
+    slides = []
+    dots = []
+    for code in best:
+        name = by_code[code]["name"]
+        tone = "cream" if code == "dc" else "ink"
+        slides.append(
+            f'<li id="taste-{code}" style="--sky:{colors[code]};--text:var(--{tone})">'
+            f'<a href="index.html#flv-{code}">'
+            f'<span class="taste-name">{esc(name)}</span>'
+            f'<img src="assets/flavors/{code}.webp" alt="" width="400" height="400">'
+            f'<span class="taste-code">{esc(code)}</span></a></li>'
+        )
+        dots.append(f'<a href="#taste-{code}" aria-label="{attr(name)}"></a>')
+    return (
+        '<ol class="reel">' + "".join(slides) + '</ol>'
+        '<nav class="dots" aria-label="เลือกรสชาติ">' + "".join(dots) + '</nav>'
+    )
+
+
+def flavors(mode):
     """TOP12 best sellers (cut-out photos), then category chips and every flavor."""
     data = json.loads(FLAVORS.read_text(encoding="utf-8"))
     by_code = {f["code"]: f for c in data["categories"] for f in c["flavors"]}
     best = data["best"]
+    if mode == "reel":
+        return tasting_reel(best, by_code)
     total = len(by_code)
 
     out = [
@@ -253,7 +280,16 @@ def render(tpl):
 
 
 def main():
-    out = render(TEMPLATE.read_text(encoding="utf-8"))
+    template = TEMPLATE.read_text(encoding="utf-8")
+    blocks = {}
+
+    def share(match):
+        name, markup = match.groups()
+        blocks[name] = markup
+        return markup
+
+    main_template = re.sub(r"{% block (\w+) %}\n(.*?)\n{% endblock %}", share, template, flags=re.S)
+    out = render(main_template)
     missing = set(images) - used_images
     if missing:
         raise SystemExit(f"images not used: {sorted(missing)}")
@@ -262,6 +298,11 @@ def main():
     if missing_p:
         raise SystemExit(f"paragraphs not shown: {sorted(missing_p)}")
     OUT.write_text(out, encoding="utf-8", newline="\n")
+    study = TEMPLATE.with_name("one-scoop.template.html").read_text(encoding="utf-8")
+    # Only the two scenes are local. Other links retain their original main-page anchors.
+    header = re.sub(r'href="#(?!hero"|flavors")', 'href="index.html#', blocks["header"])
+    study = study.replace("{% header %}", header).replace("{% controls %}", blocks["controls"])
+    OUT.with_name("one-scoop.html").write_text(render(study), encoding="utf-8", newline="\n")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(shown)} paragraphs, {len(used_images)} images")
 
 

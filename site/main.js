@@ -143,7 +143,7 @@
   }
 
   /* ---------- Active section in menu ---------- */
-  const navLinks = [...nav.querySelectorAll('a')];
+  const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
   const markActive = () => {
     const line = window.innerHeight * 0.35;

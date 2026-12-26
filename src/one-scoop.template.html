@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF8EE">
+  <meta name="robots" content="noindex">
+  <title>{{p:0}}</title>
+  <link rel="icon" href="assets/favicon-64.png">
+  <link rel="preload" as="image" href="assets/flavors/org.webp">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="one-scoop.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="solar-track" aria-hidden="true"><i></i></div>
+{% header %}
+<div id="smooth-wrapper">
+  <main>
+    <section id="hero" aria-labelledby="brand-title">
+      <div class="opening-shot">
+        <h1 id="brand-title" data-p="0" lang="en">{{p:0}}</h1>
+        <button class="sun" type="button" aria-label="Orange sorbet">
+          <img src="assets/flavors/org.webp" width="400" height="400" alt="" fetchpriority="high">
+        </button>
+        <div class="message">
+          <p lang="en" data-p="1">{{p:1}}</p>
+          <p data-p="2">{{p:2}}</p>
+          <a class="line" href="https://page.line.me/179azwbt" target="_blank" rel="noopener noreferrer">LINE Official ↗</a>
+        </div>
+        <a class="next" href="#flavors" aria-label="{{x:flavors_title}}">↓</a>
+      </div>
+      <div class="exposure">
+        <img class="passion" src="assets/flavors/strpf.webp" alt="" width="400" height="400">
+        <button class="zoom cups" type="button" {{zoom:image1.jpg}}>
+          {{pic:image1.jpg;alt=0;sizes=100vw}}
+        </button>
+      </div>
+    </section>
+    <section id="flavors" aria-labelledby="flavor-title">
+      <div class="showcase">
+        <div class="captions">
+          <h2 id="flavor-title" data-x="flavors_title">{{x:flavors_title}}</h2>
+          <h3 data-x="flavors_best">{{x:flavors_best}}</h3>
+        </div>
+        {{flavors:reel}}
+        <a class="skip" href="index.html#flv-ptm" aria-label="ไปยังรายการรสชาติ">↓</a>
+      </div>
+    </section>
+  </main>
+</div>
+{% controls %}
+<script defer src="main.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="one-scoop.js"></script>
+</body>
+</html>
