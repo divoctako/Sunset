@@ -19,38 +19,8 @@
 {% header %}
 <div id="smooth-wrapper">
   <main>
-    <section id="hero" aria-labelledby="brand-title">
-      <div class="opening-shot">
-        <h1 id="brand-title" data-p="0" lang="en">{{p:0}}</h1>
-        <button class="sun" type="button" aria-label="Orange sorbet">
-          <span class="solar-body">
-            <img src="assets/flavors/org.webp" width="400" height="400" alt="" fetchpriority="high" draggable="false">
-          </span>
-        </button>
-        <div class="message">
-          <p lang="en" data-p="1">{{p:1}}</p>
-          <p data-p="2">{{p:2}}</p>
-          <a class="line" href="https://page.line.me/179azwbt" target="_blank" rel="noopener noreferrer">LINE Official ↗</a>
-        </div>
-        <a class="next" href="#flavors" aria-label="{{x:flavors_title}}">↓</a>
-      </div>
-      <div class="exposure">
-        <img class="passion" src="assets/flavors/strpf.webp" alt="" width="400" height="400">
-        <button class="zoom cups" type="button" {{zoom:image1.jpg}}>
-          {{pic:image1.jpg;alt=0;sizes=100vw}}
-        </button>
-      </div>
-    </section>
-    <section id="flavors" aria-labelledby="flavor-title">
-      <div class="showcase">
-        <div class="captions">
-          <h2 id="flavor-title" data-x="flavors_title">{{x:flavors_title}}</h2>
-          <h3 data-x="flavors_best">{{x:flavors_best}}</h3>
-        </div>
-        {{flavors:reel}}
-        <a class="skip" href="index.html#flv-ptm" aria-label="ไปยังรายการรสชาติ">↓</a>
-      </div>
-    </section>
+{% sunrise %}
+{% tasting %}
   </main>
 </div>
 {% controls %}

@@ -226,5 +226,11 @@
     };
   });
   ScrollTrigger.refresh();
-  if (location.hash === '#flavors') flavors.scrollIntoView();
+  // Restore deep links after sticky scene heights have been established.
+  if (location.hash) {
+    document.fonts.ready.then(() => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && !target.closest('.reel')) target.scrollIntoView();
+    });
+  }
 })();

@@ -15,7 +15,6 @@ Run after editing the JSON or the template:  python tools/build_site.py
 """
 import html
 import json
-import random
 import re
 from pathlib import Path
 
@@ -76,35 +75,10 @@ def zoom(name):
     return f'data-full="assets/{m["original"]}" data-w="{m["width"]}" data-h="{m["height"]}"'
 
 
-def drip(spec):
-    """Melting-ice-cream edge: an icing band with drips of varying length."""
-    color, seed = spec.split(";")
-    rng = random.Random(int(seed))
-    parts = [f'<svg class="drip-edge" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">',
-             f'<g fill="{color}">',
-             '<rect x="0" y="0" width="1440" height="26"/>']
-    # scalloped lower edge of the band
-    for x in range(0, 1441, 48):
-        parts.append(f'<circle cx="{x}" cy="24" r="{rng.randint(14, 20)}"/>')
-    x = rng.randint(10, 40)
-    while x < 1420:
-        w = rng.randint(16, 30)
-        length = rng.randint(30, 96)
-        r = w / 2
-        delay = rng.uniform(0, 4)
-        dur = rng.uniform(4, 7)
-        parts.append(
-            f'<path class="drip-line" style="animation-delay:-{delay:.1f}s;animation-duration:{dur:.1f}s" '
-            f'd="M{x} 20 V{20 + length} a{r:.1f} {r:.1f} 0 0 0 {w} 0 V20 Z"/>')
-        x += w + rng.randint(30, 110)
-    parts.append('</g></svg>')
-    return "".join(parts)
-
-
 def strip(_):
-    """Endless photo strip: every image twice, decorative (alt empty)."""
+    """One pass through the fourteen original photos."""
     items = []
-    for name in list(images) * 2:
+    for name in images:
         m = images[name]
         stem = Path(name).stem
         w = m["widths"][0]
@@ -126,7 +100,7 @@ def partner_logo(key):
 
 
 def pmap(_):
-    """Thailand map with one drop-pin per partner place (decorative; the list carries the content)."""
+    """Thailand map with one drop-pin per partner place."""
     m = json.loads(MAP.read_text(encoding="utf-8"))
     places = json.loads(PARTNERS.read_text(encoding="utf-8"))["places"]
     _, _, w, h = (float(v) for v in m["viewBox"].split())
@@ -145,26 +119,25 @@ def pmap(_):
         tip = " / ".join(s["name"] + (" " + s["branch"] if s.get("branch") else "") for s in p["shops"])
         count = f'<span class="pin-count">{len(p["shops"])}</span>' if len(p["shops"]) > 1 else ""
         out.append(
-            f'<span class="pin" data-place="{p["id"]}" style="left:{x:.2f}%;top:{y:.2f}%;--i:{i}" aria-hidden="true">'
+            f'<button type="button" class="pin" data-place="{p["id"]}" style="left:{x:.2f}%;top:{y:.2f}%;--i:{i}" aria-label="{attr(tip)}">'
             f'<span class="pin-shadow"></span>'
             f'<span class="pin-body"><img src="{partner_logo(shop["logo"])}" alt="" width="40" height="40" loading="lazy">{count}</span>'
-            f'<span class="pin-tip">{esc(tip)}</span></span>')
+            f'<span class="pin-tip">{esc(tip)}</span></button>')
     out.append('</div>')
     return "".join(out)
 
 
 def plist(_):
     places = json.loads(PARTNERS.read_text(encoding="utf-8"))["places"]
-    items, k = [], 0
+    items = []
     for p in places:
         for s in p["shops"]:
             branch = f'<span class="pc-branch">{esc(s["branch"])}</span>' if s.get("branch") else ""
             items.append(
-                f'<li class="pcard" data-place="{p["id"]}" tabindex="0" data-reveal style="--d:{k}">'
+                f'<li class="pcard" data-place="{p["id"]}" tabindex="0" role="button">'
                 f'<img class="pc-logo" src="{partner_logo(s["logo"])}" alt="" width="56" height="56" loading="lazy">'
                 f'<span class="pc-text"><span class="pc-prov">{esc(p["province"])}</span>'
                 f'<span class="pc-name">{esc(s["name"])}</span>{branch}</span></li>')
-            k += 1
     return '<ul class="plist">' + "".join(items) + "</ul>"
 
 
@@ -188,7 +161,7 @@ def tasting_reel(best, by_code):
         tone = "cream" if code == "dc" else "ink"
         slides.append(
             f'<li id="taste-{code}" style="--sky:{colors[code]};--text:var(--{tone})">'
-            f'<a href="index.html#flv-{code}">'
+            f'<a href="#flv-{code}">'
             f'<span class="taste-name">{esc(name)}</span>'
             f'<img src="assets/flavors/{code}.webp" alt="" width="400" height="400">'
             f'<span class="taste-code">{esc(code)}</span></a></li>'
@@ -209,19 +182,7 @@ def flavors(mode):
         return tasting_reel(best, by_code)
     total = len(by_code)
 
-    out = [
-           f'<h3 class="flv-sub" data-x="flavors_best" data-reveal>{esc(extra["flavors_best"]["text"])}</h3>',
-           '<ul class="flv-best">']
-    for i, code in enumerate(best):
-        f = by_code[code]
-        out.append(
-            f'<li class="fb-card" data-reveal="pop" style="--d:{i % 4}">'
-            f'<a class="fb-link" href="#flv-{code}">'
-            f'<span class="fb-photo">{scoop_photo(code, "fb-img")}</span>'
-            f'<span class="fb-name">{esc(f["name"])}</span>'
-            f'<span class="flv-code">{esc(code)}</span></a></li>')
-    out.append('</ul>')
-
+    out = []
     chips = [f'<button class="flv-chip" type="button" data-cat="all" aria-pressed="true">'
              f'<span data-x="flavors_all">{esc(extra["flavors_all"]["text"])}</span> <span class="chip-n">{total}</span></button>']
     for c in data["categories"]:
@@ -234,7 +195,8 @@ def flavors(mode):
         out.append(f'<div class="flv-group" data-cat="{c["id"]}"><h3 class="flv-cat">{esc(c["name"])}</h3><ul class="flv-list">')
         for f in c["flavors"]:
             is_best = f["code"] in best
-            art = scoop_photo(f["code"], "fl-svg") if is_best else ""
+            art = (scoop_photo(f["code"], "fl-svg") if is_best else
+                   f'<span class="swatch" aria-hidden="true" style="background:{f["color"][0]}"></span>')
             tag = '<span class="fl-best">BEST SELLER</span>' if is_best else ""
             out.append(
                 f'<li class="fl-card{" is-best" if is_best else ""}" id="flv-{f["code"]}">'
@@ -270,13 +232,11 @@ def render(tpl):
             return plist(arg)
         if kind == "flavors":
             return flavors(arg)
-        if kind == "drip":
-            return drip(arg)
         if kind == "strip":
             return strip(arg)
         raise ValueError(kind)
 
-    return re.sub(r"\{\{(p|a|head|pic|zoom|drip|strip|x|xhref|pmap|plist|flavors):([^}]+)\}\}", sub, tpl)
+    return re.sub(r"\{\{(p|a|head|pic|zoom|strip|x|xhref|pmap|plist|flavors):([^}]+)\}\}", sub, tpl)
 
 
 def main():
@@ -302,7 +262,11 @@ def main():
     # Only the two scenes are local. Other links retain their original main-page anchors.
     header = re.sub(r'href="#(?!hero"|flavors")', 'href="index.html#', blocks["header"])
     study = study.replace("{% header %}", header).replace("{% controls %}", blocks["controls"])
-    OUT.with_name("one-scoop.html").write_text(render(study), encoding="utf-8", newline="\n")
+    study = study.replace("{% sunrise %}", blocks["sunrise"].replace('href="#intro"', 'href="#flavors"'))
+    study = study.replace("{% tasting %}", blocks["tasting"])
+    study = render(study).replace('href="#flv-', 'href="index.html#flv-')
+    study = study.replace('href="#catalog"', 'href="index.html#catalog"')
+    OUT.with_name("one-scoop.html").write_text(study, encoding="utf-8", newline="\n")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(shown)} paragraphs, {len(used_images)} images")
 
 
