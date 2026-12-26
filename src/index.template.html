@@ -15,12 +15,14 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Mitr:wght@600&family=Fredoka:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"></div>
+<div class="pointer" aria-hidden="true"></div>
 <header class="site-header" id="top">
   <div class="header-inner">
     <a class="brand" href="#hero"><img src="assets/logo.webp" alt="{{a:0}}" width="447" height="447"></a>
@@ -29,54 +31,58 @@
     </button>
     <nav class="site-nav" id="site-nav">
       <ul>
-        <li><a href="#about" data-p="6">{{p:6}}</a></li>
-        <li><a href="#wholesale" data-p="14">{{p:14}}</a></li>
-        <li><a href="#packages" data-p="22">{{p:22}}</a></li>
-        <li><a href="#partners" data-x="partners_title">{{x:partners_title}}</a></li>
-        <li><a href="#catering" data-p="41">{{p:41}}</a></li>
-        <li><a href="#flavors" data-x="flavors_title">{{x:flavors_title}}</a></li>
-        <li><a href="#contact" data-p="59">{{p:59}}</a></li>
+        <li><a href="#about"><span class="full-label" data-p="6">{{p:6}}</span><span aria-hidden="true">เราคือใคร</span></a></li>
+        <li><a href="#wholesale"><span class="full-label" data-p="14">{{p:14}}</span><span aria-hidden="true">ขายส่งเจลาโต้</span></a></li>
+        <li><a href="#packages"><span class="full-label" data-p="22">{{p:22}}</span><span aria-hidden="true">แพ็กเกจเปิดร้าน</span></a></li>
+        <li><a href="#partners"><span class="full-label" data-x="partners_title">{{x:partners_title}}</span><span aria-hidden="true">ร้านพาร์ตเนอร์</span></a></li>
+        <li><a href="#catering"><span class="full-label" data-p="41">{{p:41}}</span><span aria-hidden="true">Catering</span></a></li>
+        <li><a href="#flavors"><span class="full-label" data-x="flavors_title">{{x:flavors_title}}</span><span aria-hidden="true">รสชาติ</span></a></li>
+        <li><a href="#contact"><span class="full-label" data-p="59">{{p:59}}</span><span aria-hidden="true">ติดต่อเรา ↗</span></a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="sky" aria-hidden="true"><div class="sun"></div></div>
-<div class="scoop-layer" aria-hidden="true"></div>
-<div class="trail-layer" aria-hidden="true"></div>
-<div class="cone-dock" aria-hidden="true">
-  <div class="cone-catch">
-    <div class="stack"></div>
-    <svg class="cone-svg" viewBox="0 0 120 130" focusable="false">
-      <g stroke="#E2700C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M8 14 L60 126 L112 14 Z" fill="#FFD9A8"/>
-        <path d="M24 16 L80 92 M44 14 L94 66 M66 14 L104 40 M96 16 L40 92 M76 14 L26 66 M54 14 L16 40" fill="none" stroke-width="3" opacity=".7"/>
-        <rect x="2" y="4" width="116" height="16" rx="8" fill="#FFC27F"/>
-      </g>
-    </svg>
-  </div>
-</div>
-
-
+<div id="smooth-wrapper">
+<div id="smooth-content">
 <main>
-
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="doodles" aria-hidden="true">
-    <svg class="dd dd-star" style="--depth:22" viewBox="0 0 40 40"><path d="M20 3l4.6 11 11.9 1-9 7.8 2.8 11.6L20 28.2 9.7 34.4l2.8-11.6-9-7.8 11.9-1z"/></svg>
-    <svg class="dd dd-spark" style="--depth:-30" viewBox="0 0 40 40"><path d="M20 2v12M20 26v12M2 20h12M26 20h12"/></svg>
-    <svg class="dd dd-cone" style="--depth:16" viewBox="0 0 40 60"><path d="M8 22 L20 56 L32 22"/><path d="M6 22c-4-8 4-16 10-12 2-8 14-8 16 0 6-2 10 6 6 12z"/></svg>
-    <svg class="dd dd-heart" style="--depth:-18" viewBox="0 0 40 36"><path d="M20 33S3 22 3 11a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 11-17 22-17 22z"/></svg>
-    <svg class="dd dd-swirl" style="--depth:28" viewBox="0 0 60 30"><path d="M3 20c8-14 16-14 18 0s12 12 16 0 14-12 20 2"/></svg>
-    <svg class="dd dd-dots" style="--depth:-12" viewBox="0 0 40 40"><circle cx="8" cy="8" r="4"/><circle cx="30" cy="14" r="3"/><circle cx="16" cy="32" r="5"/></svg>
-    <svg class="dd dd-star2" style="--depth:-26" viewBox="0 0 40 40"><path d="M20 3l4.6 11 11.9 1-9 7.8 2.8 11.6L20 28.2 9.7 34.4l2.8-11.6-9-7.8 11.9-1z"/></svg>
-    <svg class="dd dd-spark2" style="--depth:20" viewBox="0 0 40 40"><path d="M20 2v12M20 26v12M2 20h12M26 20h12"/></svg>
+<section class="stage" id="hero">
+  <h1 data-p="0">{{p:0}}</h1>
+  <div class="sundae" aria-hidden="true">
+    <div class="wafer"></div>
+    <img class="lower" src="assets/flavors/pis.webp" alt="">
+    <img class="upper" src="assets/flavors/strpf.webp" alt="" fetchpriority="high">
   </div>
+  <div class="orbit left">
+    <img src="assets/flavors/dc.webp" alt="">
+    <img src="assets/flavors/hon.webp" alt="">
+  </div>
+  <div class="orbit right">
+    <img src="assets/flavors/org.webp" alt="">
+    <img src="assets/flavors/ptm.webp" alt="">
+  </div>
+  <svg class="ink" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M146 100 Q120 109 113 130 M131 92 Q114 97 106 112 M251 176 C130 210 208 258 398 244 M592 168 C811 64 923 104 816 157 M894 190 q25 -9 29 -35 M909 193 q20 -9 24 -26"/>
+    <path d="M700 396 Q642 431 568 347 l24 4 M568 347 l3 22"/>
+    <path class="accent" d="M325 105 q2 19 14 20 q-12 2 -14 20 q-3 -18 -15 -20 q12 -2 15 -20 Z M900 251 q2 18 14 20 q-12 2 -14 20 q-3 -18 -15 -20 q12 -2 15 -20 Z M477 52 l-9 -22 M501 44 v-28 M522 53 l12 -26"/>
+  </svg>
+  <svg class="smile" viewBox="0 0 240 155" aria-hidden="true">
+    <path d="M44 146 a76 76 0 0 1 152 0 M119 40 V9 M73 51 L60 26 M166 51 L182 26 M40 78 L17 61 M200 78 L222 61 M29 111 L5 106 M210 111 L234 106"/>
+    <path d="M83 111 q7 -14 15 0 M141 111 q7 -14 15 0 M105 128 q15 18 30 0"/>
+  </svg>
+  <div class="pitch">
+    <p data-p="1">{{p:1}}</p>
+    <p data-p="2">{{p:2}}</p>
+    <a class="cta" href="https://page.line.me/179azwbt" target="_blank" rel="noopener noreferrer">LINE Official ↗</a>
+  </div>
+  <svg class="tide" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 102 C280 210 715 -30 1000 31 L1000 150 H0 Z"/>
+  </svg>
+  <a class="down" href="#intro" aria-label="เลื่อนลง">↓</a>
+</section>
+<div id="intro">
   <div class="wrap split hero-grid">
     <div class="hero-copy">
-      <h1 class="hero-title" data-p="0" data-reveal style="--d:0">{{p:0}}</h1>
-      <p class="hero-tag" data-p="1" data-reveal style="--d:1">{{p:1}}</p>
-      <p class="hero-lead" data-p="2" data-reveal style="--d:2">{{p:2}}</p>
       <p data-p="3" data-reveal style="--d:3">{{p:3}}</p>
       <p class="hero-services" data-p="4" data-reveal style="--d:4">{{p:4}}</p>
       <div class="hero-actions" data-reveal style="--d:5">
@@ -89,10 +95,10 @@
       <button class="zoom frame frame-hero" type="button" {{zoom:image4.png}}>{{pic:image4.png;alt=0;eager;sizes=(min-width: 1024px) 460px, (min-width: 768px) 40vw, 88vw}}</button>
     </div>
   </div>
-</section>
+</div>
 
 <div class="wave wave-cream-white" aria-hidden="true">
-  {{drip:#F7A9BA;11}}
+  {{drip:#FFE59A;11}}
 </div>
 
 <div class="photo-strip" aria-hidden="true"><ul class="strip-track">{{strip:all}}</ul></div>
@@ -114,7 +120,7 @@
 </section>
 
 <div class="wave wave-white-cream" aria-hidden="true">
-  {{drip:#C3DC9C;23}}
+  {{drip:#FFE59A;23}}
 </div>
 
 <!-- 02 WHOLESALE -->
@@ -140,7 +146,7 @@
 </section>
 
 <div class="wave wave-cream-white" aria-hidden="true">
-  {{drip:#FFC163;37}}
+  {{drip:#FFE59A;37}}
 </div>
 
 <!-- 03 PACKAGES -->
@@ -183,7 +189,7 @@
 </section>
 
 <div class="wave wave-white-cream" aria-hidden="true">
-  {{drip:#B9B6EE;41}}
+  {{drip:#FFE59A;41}}
 </div>
 
 <!-- SUNSET x PARTNER -->
@@ -202,7 +208,7 @@
 </section>
 
 <div class="wave wave-cream-white" aria-hidden="true">
-  {{drip:#FFD3A6;61}}
+  {{drip:#FFE59A;61}}
 </div>
 
 <!-- 04 CATERING -->
@@ -226,16 +232,18 @@
     </div>
     <div class="lane" aria-hidden="true"></div>
     <div class="col-media gallery">
-      <button class="zoom frame" type="button" data-reveal="pop" style="--d:0" {{zoom:image13.jpg}}>{{pic:image13.jpg;alt=41;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
       <button class="zoom frame" type="button" data-reveal="pop" style="--d:1" {{zoom:image14.jpg}}>{{pic:image14.jpg;alt=41;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
       <button class="zoom frame" type="button" data-reveal="pop" style="--d:2" {{zoom:image11.jpg}}>{{pic:image11.jpg;alt=41;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
       <button class="zoom frame" type="button" data-reveal="pop" style="--d:3" {{zoom:image12.jpg}}>{{pic:image12.jpg;alt=41;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
     </div>
   </div>
+  <button class="zoom event-photo" type="button" {{zoom:image13.jpg}}>
+    {{pic:image13.jpg;alt=41;sizes=100vw}}
+  </button>
 </section>
 
 <div class="wave wave-cream-white" aria-hidden="true">
-  {{drip:#9A6544;53}}
+  {{drip:#FFE59A;53}}
 </div>
 
 <!-- GELATO FLAVORS -->
@@ -249,11 +257,14 @@
 </section>
 
 <div class="wave wave-white-white" aria-hidden="true">
-  {{drip:#A8E0CF;71}}
+  {{drip:#FFE59A;71}}
 </div>
 
 <!-- 05 CONTACT -->
 <section class="sec sec-white sec-contact" id="contact">
+  <svg class="melt" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H100V4 Q90 7 80 4 T60 4 T40 4 T20 4 T0 4Z"/>
+  </svg>
   <div class="wrap split">
     <div class="col-text">
       <h2 class="sec-head" data-p="59" data-reveal style="--d:0">{{head:59}}</h2>
@@ -281,6 +292,8 @@
     <p class="footer-line" data-p="67">{{p:67}}</p>
   </div>
 </footer>
+</div>
+</div>
 
 <div class="fab" id="fab">
   <ul class="fab-menu" id="fab-menu">
@@ -303,5 +316,13 @@
 </dialog>
 
 <script src="main.js" defer></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script defer src="motion.js"></script>
 </body>
 </html>

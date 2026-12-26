@@ -170,29 +170,19 @@ def plist(_):
 
 FLAVORS = ROOT / "source-extracted" / "flavors.json"
 
-SCOOP_SYMBOL = (
-    '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'
-    '<symbol id="scoop" viewBox="0 0 100 92">'
-    '<path d="M50 4C76 4 94 22 94 46c0 8-2 14-5 18 4 2 6 6 5 10-1 5-7 7-11 4-2 5-8 7-12 3-3 5-10 6-14 2-4 4-11 3-14-2-4 4-10 3-12-2-5 3-11 1-12-4-1-4 1-8 5-10-3-4-5-10-5-18C6 22 24 4 50 4z" '
-    'fill="var(--b)" stroke="var(--s)" stroke-width="3" stroke-linejoin="round"/>'
-    '<path d="M12 62c10 8 24 10 38 10s28-2 38-10" fill="none" stroke="var(--s)" stroke-width="3" stroke-linecap="round" opacity=".55"/>'
-    '<ellipse cx="34" cy="24" rx="12" ry="7" fill="var(--l)" opacity=".85" transform="rotate(-25 34 24)"/>'
-    '</symbol></svg>')
-
-
 def scoop_photo(code, cls):
     return (f'<picture><source type="image/webp" srcset="assets/flavors/{code}.webp">'
             f'<img class="{cls}" src="assets/flavors/{code}.png" alt="" width="400" height="400" loading="lazy" decoding="async"></picture>')
 
 
 def flavors(_):
-    """TOP12 best sellers (cut-out photos), then category chips and every flavor (drawn scoops)."""
+    """TOP12 best sellers (cut-out photos), then category chips and every flavor."""
     data = json.loads(FLAVORS.read_text(encoding="utf-8"))
     by_code = {f["code"]: f for c in data["categories"] for f in c["flavors"]}
     best = data["best"]
     total = len(by_code)
 
-    out = [SCOOP_SYMBOL,
+    out = [
            f'<h3 class="flv-sub" data-x="flavors_best" data-reveal>{esc(extra["flavors_best"]["text"])}</h3>',
            '<ul class="flv-best">']
     for i, code in enumerate(best):
@@ -216,13 +206,12 @@ def flavors(_):
     for c in data["categories"]:
         out.append(f'<div class="flv-group" data-cat="{c["id"]}"><h3 class="flv-cat">{esc(c["name"])}</h3><ul class="flv-list">')
         for f in c["flavors"]:
-            b, s, l = f["color"]
             is_best = f["code"] in best
-            art = f'<svg class="fl-svg" style="--b:{b};--s:{s};--l:{l}" aria-hidden="true" focusable="false"><use href="#scoop"/></svg>'
+            art = scoop_photo(f["code"], "fl-svg") if is_best else ""
             tag = '<span class="fl-best">BEST SELLER</span>' if is_best else ""
             out.append(
                 f'<li class="fl-card{" is-best" if is_best else ""}" id="flv-{f["code"]}">'
-                f'<span class="fl-art">{art}</span>'
+                f'{art}'
                 f'<span class="fl-text"><span class="fl-head"><span class="fl-name">{esc(f["name"])}</span>'
                 f'<span class="flv-code">{esc(f["code"])}</span>{tag}</span>'
                 f'<span class="fl-desc">{esc(f["desc"])}</span></span></li>')
