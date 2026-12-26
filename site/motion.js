@@ -10,14 +10,87 @@ document.fonts.ready.then(() => {
   const toggle = document.querySelector('.nav-toggle');
 
   media.add('(prefers-reduced-motion: no-preference)', () => {
-    const title = SplitText.create('.stage h1', { type: 'words,chars' });
+    const title = SplitText.create('.stage h1', { type: 'words,chars', charsClass: 'letter' });
     const about = SplitText.create('#about .sec-title', { type: 'words' });
     gsap.timeline()
-      .from('.wafer', { yPercent: 45, opacity: 0, duration: .45 })
-      .from('.sundae img', { yPercent: -95, scale: .6, opacity: 0, stagger: .18, ease: 'back.out(1.6)' }, .15)
-      .from(title.chars, { yPercent: 35, opacity: 0, stagger: .035, ease: 'back.out(2)' }, .1)
-      .from('.ink path,.smile path', { drawSVG: 0, duration: .85 }, .45);
+      .from('.cover', { scale: .86, rotation: -7, duration: .8, ease: 'power3.out' })
+      .from('.orbit', { yPercent: -95, scale: .6, opacity: 0, stagger: .18, ease: 'back.out(1.6)' }, .15)
+      .from(title.chars, { yPercent: 70, rotation: -22, scale: .5, opacity: 0, stagger: .04, duration: .68, ease: 'back.out(2.6)' }, .1)
+      .from('.ink path,.portrait .smile path', { drawSVG: 0, duration: .85 }, .45);
 
+    const hero = document.querySelector('.stage');
+    const pulse = gsap.to('.halo path', {
+      morphSVG: 'M50 0 C65 -6 73 6 83 9 S105 26 101 46 S105 78 82 85 S67 103 46 100 S15 102 9 78 S-6 50 1 32 S22 3 50 0Z',
+      duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut'
+    });
+    ScrollTrigger.create({
+      trigger: hero, start: 'top bottom', end: 'bottom top',
+      onToggle: self => {
+        pulse.paused(!self.isActive);
+        hero.classList.toggle('resting', !self.isActive);
+      }
+    });
+    gsap.from('.pitch p,.cta', { y: 32, opacity: 0, delay: .45, stagger: .12, ease: 'back.out(2)' });
+
+    // Animate the inner artwork independently of each section's reveal.
+    function enter(trigger, selector, vars) {
+      gsap.from(selector, {
+        duration: .9, stagger: .12, ease: 'back.out(1.6)', ...vars,
+        scrollTrigger: { trigger, start: 'top 88%', toggleActions: 'play none none reset' }
+      });
+    }
+    enter('#intro', '.frame-hero', { rotation: 18, scale: .65 });
+    enter('.about-media', '.about-media img', { scale: 1.4, rotation: -8 });
+    enter('.wholesale-media', '.wholesale-media img', { scale: 1.55, rotation: 18 });
+    enter('.pkg-cards', '.pkg-name', { scale: .5, rotation: -10 });
+    enter('.pmap-card', '.pmap', { clipPath: 'circle(5% at 50% 45%)', ease: 'power2.out' });
+    enter('#catering .col-media', '#catering .col-media img', { yPercent: 45, scale: 1.35, rotation: 6 });
+    enter('.flavors-title', '.flavors-title span', { y: 55, rotation: -5, scale: .72 });
+    enter('.contact-links', '.clink svg', { rotation: -150, scale: .25 });
+    gsap.utils.toArray('.sec-num').forEach(number => enter(number, number, { scale: .25, rotation: -40 }));
+    gsap.fromTo('.fb-photo', { rotation: -20 }, {
+      rotation: 25, ease: 'none', scrollTrigger: { trigger: rail, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+
+    const events = new AbortController();
+    hero.addEventListener('pointerover', event => {
+      if (!event.target.matches('.letter')) return;
+      gsap.fromTo(event.target, { yPercent: -15, rotation: 9 },
+        { yPercent: 0, rotation: 0, duration: .75, ease: 'elastic.out(1,.35)', overwrite: 'auto' });
+    }, { signal: events.signal });
+
+    // A short, bounded burst around the selected action.
+    document.addEventListener('click', event => {
+      if (!event.detail || !event.target.closest('.flv-chip,.fab-toggle,.cta,.pcard,.nav-toggle')) return;
+      const colors = ['#f6861a', '#ffcf50', '#e87165', '#72331c'];
+      for (let i = 0; i < 12; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'sugar';
+        piece.setAttribute('aria-hidden', 'true');
+        piece.style.backgroundColor = colors[i % colors.length];
+        document.body.appendChild(piece);
+        const angle = i * Math.PI / 6;
+        const radius = 42 + (i % 3) * 18;
+        gsap.fromTo(piece, { x: event.clientX, y: event.clientY }, {
+          x: event.clientX + radius * Math.cos(angle), y: event.clientY + radius * Math.sin(angle),
+          rotation: 300 + i * 23, scale: 0, duration: .65, ease: 'power2.out',
+          onComplete: () => piece.remove()
+        });
+      }
+    }, { signal: events.signal });
+
+    gsap.utils.toArray('.wave path').forEach((path, i) => {
+      gsap.to(path, {
+        morphSVG: i % 2
+          ? 'M0 70 Q125 0 250 35 T500 32 T750 40 T1000 24 V100 H0Z'
+          : 'M0 12 Q125 48 250 67 T500 45 T750 56 T1000 20 V100 H0Z',
+        ease: 'none',
+        scrollTrigger: { trigger: path.parentNode, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+    gsap.from('#contact .smile path', {
+      drawSVG: 0, duration: 1, scrollTrigger: { trigger: '#contact', start: 'top 75%' }
+    });
     gsap.from(about.words, {
       scrollTrigger: { trigger: '#about', start: 'top 75%' },
       y: 30, opacity: 0, stagger: .12
@@ -28,7 +101,7 @@ document.fonts.ready.then(() => {
     });
     gsap.to('.melt path', {
       scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'top 35%', scrub: true },
-      morphSVG: 'M0 0H100V8 Q90 26 80 8 T60 10 T40 9 T20 11 T0 9Z'
+      morphSVG: 'M0 0 H100 V7 Q90 27 80 7 Q70 -4 60 7 Q50 28 40 7 Q30 -4 20 7 Q10 27 0 7 Z'
     });
     gsap.to('.progress', {
       scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true }
@@ -42,6 +115,8 @@ document.fonts.ready.then(() => {
     toggle.addEventListener('click', onToggle);
     return () => {
       toggle.removeEventListener('click', onToggle);
+      events.abort();
+      hero.classList.remove('resting');
       title.revert();
       about.revert();
     };
@@ -50,12 +125,12 @@ document.fonts.ready.then(() => {
   media.add('(min-width: 1100px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
     const smoother = ScrollSmoother.create({ smooth: .85, smoothTouch: 0 });
     gsap.timeline({ scrollTrigger: {
-      trigger: '.stage', pin: true, start: 'top top', end: '+=65%', scrub: true
+      trigger: '.stage', pin: true, start: 'top top', end: '+=38%', scrub: true
     } })
-      .to('.left', { motionPath: [{ x: '-8vw', y: '-7vh' }, { x: '-38vw', y: '12vh' }], rotation: -65 }, 0)
-      .to('.right', { motionPath: [{ x: '9vw', y: '6vh' }, { x: '38vw', y: '-16vh' }], rotation: 60 }, 0)
-      .to('.sundae', { rotation: -18, yPercent: -25, scale: .75 }, 0)
-      .to('.stage h1,.ink', { yPercent: -75, opacity: 0 }, 0)
+      .to('.left', { motionPath: [{ x: '5vw', y: '5vh' }, { x: '24vw', y: '4vh' }], rotation: -65 }, 0)
+      .to('.right', { motionPath: [{ x: '-8vw', y: '-7vh' }, { x: '-26vw', y: '-2vh' }], rotation: 60 }, 0)
+      .to('.portrait', { rotation: 7, scale: .88 }, 0)
+      .to('.pitch', { yPercent: -9 }, 0)
       .to('.tide path', { morphSVG: 'M0 32 C280 -35 715 185 1000 18 L1000 150 H0 Z' }, 0);
 
     gsap.fromTo('.about-media', { y: 50 }, {
@@ -65,7 +140,7 @@ document.fonts.ready.then(() => {
       xPercent: i => i ? 30 : -30, opacity: 0,
       scrollTrigger: { trigger: '#wholesale', start: 'top 85%', end: 'top 35%', scrub: true }
     });
-    gsap.from('.pkg-card', {
+    gsap.from('.pkg-card .poster', {
       xPercent: i => i ? -53 : 53, rotation: i => i ? 7 : -7,
       scrollTrigger: { trigger: '.pkg-cards', start: 'top bottom', end: 'top 35%', scrub: true }
     });

@@ -47,33 +47,31 @@
 <div id="smooth-content">
 <main>
 <section class="stage" id="hero">
-  <h1 data-p="0">{{p:0}}</h1>
-  <div class="sundae" aria-hidden="true">
-    <div class="wafer"></div>
-    <img class="lower" src="assets/flavors/pis.webp" alt="">
-    <img class="upper" src="assets/flavors/strpf.webp" alt="" fetchpriority="high">
-  </div>
-  <div class="orbit left">
-    <img src="assets/flavors/dc.webp" alt="">
-    <img src="assets/flavors/hon.webp" alt="">
-  </div>
-  <div class="orbit right">
-    <img src="assets/flavors/org.webp" alt="">
-    <img src="assets/flavors/ptm.webp" alt="">
-  </div>
-  <svg class="ink" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M146 100 Q120 109 113 130 M131 92 Q114 97 106 112 M251 176 C130 210 208 258 398 244 M592 168 C811 64 923 104 816 157 M894 190 q25 -9 29 -35 M909 193 q20 -9 24 -26"/>
-    <path d="M700 396 Q642 431 568 347 l24 4 M568 347 l3 22"/>
-    <path class="accent" d="M325 105 q2 19 14 20 q-12 2 -14 20 q-3 -18 -15 -20 q12 -2 15 -20 Z M900 251 q2 18 14 20 q-12 2 -14 20 q-3 -18 -15 -20 q12 -2 15 -20 Z M477 52 l-9 -22 M501 44 v-28 M522 53 l12 -26"/>
-  </svg>
+  <div class="opening">
+    <div class="pitch">
+      <h1 data-p="0">{{p:0}}</h1>
+    <p data-p="1">{{p:1}}</p>
+      <p data-p="2">{{p:2}}</p>
+      <a class="cta" href="https://page.line.me/179azwbt" target="_blank" rel="noopener noreferrer">LINE Official ↗</a>
+    </div>
+    <div class="portrait">
+      <svg class="halo" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 1 C68 1 74 10 84 16 S103 42 97 58 S88 88 69 95 S39 100 23 91 S-1 65 2 46 S9 21 20 13 S36 1 50 1Z"/>
+      </svg>
+      <svg class="ink" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M5 33 Q-4 63 13 77 M84 87 Q97 77 98 60 M74 3 l1 -6 M79 4 l4 -6 M83 6 l6 -3"/>
+        <path d="M-2 63 Q-1 69 3 69 Q-1 69 -2 75 Q-3 69 -7 69 Q-3 69 -2 63Z"/>
+      </svg>
+      <button class="zoom cover" type="button" {{zoom:image1.jpg}}>
+        {{pic:image1.jpg;alt=0;eager;sizes=(min-width: 768px) 48vw, 84vw}}
+      </button>
+      <img class="orbit left" src="assets/flavors/strpf.webp" alt="">
+      <img class="orbit right" src="assets/flavors/org.webp" alt="">
   <svg class="smile" viewBox="0 0 240 155" aria-hidden="true">
     <path d="M44 146 a76 76 0 0 1 152 0 M119 40 V9 M73 51 L60 26 M166 51 L182 26 M40 78 L17 61 M200 78 L222 61 M29 111 L5 106 M210 111 L234 106"/>
     <path d="M83 111 q7 -14 15 0 M141 111 q7 -14 15 0 M105 128 q15 18 30 0"/>
   </svg>
-  <div class="pitch">
-    <p data-p="1">{{p:1}}</p>
-    <p data-p="2">{{p:2}}</p>
-    <a class="cta" href="https://page.line.me/179azwbt" target="_blank" rel="noopener noreferrer">LINE Official ↗</a>
+    </div>
   </div>
   <svg class="tide" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 102 C280 210 715 -30 1000 31 L1000 150 H0 Z"/>
@@ -97,9 +95,9 @@
   </div>
 </div>
 
-<div class="wave wave-cream-white" aria-hidden="true">
-  {{drip:#FFE59A;11}}
-</div>
+<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 25 Q125 100 250 52 T500 55 T750 45 T1000 60 V100 H0Z"/>
+</svg>
 
 <div class="photo-strip" aria-hidden="true"><ul class="strip-track">{{strip:all}}</ul></div>
 
@@ -119,16 +117,16 @@
   </div>
 </section>
 
-<div class="wave wave-white-cream" aria-hidden="true">
-  {{drip:#FFE59A;23}}
-</div>
+<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 25 Q125 100 250 52 T500 55 T750 45 T1000 60 V100 H0Z"/>
+</svg>
 
 <!-- 02 WHOLESALE -->
 <section class="sec sec-cream" id="wholesale">
   <div class="wrap split split-rev">
     <div class="col-media wholesale-media">
-      <button class="zoom frame" type="button" data-reveal="fade" style="--d:0" {{zoom:image1.jpg}}>{{pic:image1.jpg;alt=14;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
-      <button class="zoom frame ws-offset" type="button" data-reveal="fade" style="--d:1" {{zoom:image10.jpg}}>{{pic:image10.jpg;alt=14;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
+      <button class="zoom frame" type="button" data-reveal="fade" style="--d:0" {{zoom:image1.jpg}}>{{pic:image1.jpg;alt=14;sizes=(min-width: 768px) 32vw, 75vw}}</button>
+      <button class="zoom frame ws-offset" type="button" data-reveal="fade" style="--d:1" {{zoom:image10.jpg}}>{{pic:image10.jpg;alt=14;sizes=(min-width: 768px) 32vw, 75vw}}</button>
     </div>
     <div class="lane" aria-hidden="true"></div>
     <div class="col-text">
@@ -145,9 +143,9 @@
   </div>
 </section>
 
-<div class="wave wave-cream-white" aria-hidden="true">
-  {{drip:#FFE59A;37}}
-</div>
+<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 25 Q125 100 250 52 T500 55 T750 45 T1000 60 V100 H0Z"/>
+</svg>
 
 <!-- 03 PACKAGES -->
 <section class="sec sec-white" id="packages">
@@ -188,9 +186,9 @@
   </div>
 </section>
 
-<div class="wave wave-white-cream" aria-hidden="true">
-  {{drip:#FFE59A;41}}
-</div>
+<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 25 Q125 100 250 52 T500 55 T750 45 T1000 60 V100 H0Z"/>
+</svg>
 
 <!-- SUNSET x PARTNER -->
 <section class="sec sec-white sec-partners" id="partners">
@@ -207,9 +205,9 @@
   </div>
 </section>
 
-<div class="wave wave-cream-white" aria-hidden="true">
-  {{drip:#FFE59A;61}}
-</div>
+<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 25 Q125 100 250 52 T500 55 T750 45 T1000 60 V100 H0Z"/>
+</svg>
 
 <!-- 04 CATERING -->
 <section class="sec sec-cream" id="catering">
@@ -226,15 +224,15 @@
       </ul>
       <p data-p="58" data-reveal style="--d:7">{{p:58}}</p>
       <div class="gallery gallery-left">
-        <button class="zoom frame" type="button" data-reveal="pop" style="--d:0" {{zoom:image2.jpg}}>{{pic:image2.jpg;alt=41;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
-        <button class="zoom frame" type="button" data-reveal="pop" style="--d:1" {{zoom:image9.jpg}}>{{pic:image9.jpg;alt=41;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
+        <button class="zoom frame" type="button" data-reveal="pop" style="--d:0" {{zoom:image2.jpg}}>{{pic:image2.jpg;alt=41;sizes=(min-width: 768px) 32vw, 75vw}}</button>
+        <button class="zoom frame" type="button" data-reveal="pop" style="--d:1" {{zoom:image9.jpg}}>{{pic:image9.jpg;alt=41;sizes=(min-width: 768px) 32vw, 75vw}}</button>
       </div>
     </div>
     <div class="lane" aria-hidden="true"></div>
     <div class="col-media gallery">
-      <button class="zoom frame" type="button" data-reveal="pop" style="--d:1" {{zoom:image14.jpg}}>{{pic:image14.jpg;alt=41;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
-      <button class="zoom frame" type="button" data-reveal="pop" style="--d:2" {{zoom:image11.jpg}}>{{pic:image11.jpg;alt=41;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
-      <button class="zoom frame" type="button" data-reveal="pop" style="--d:3" {{zoom:image12.jpg}}>{{pic:image12.jpg;alt=41;sizes=(min-width: 1024px) 230px, (min-width: 768px) 20vw, 44vw}}</button>
+      <button class="zoom frame" type="button" data-reveal="pop" style="--d:1" {{zoom:image14.jpg}}>{{pic:image14.jpg;alt=41;sizes=(min-width: 768px) 32vw, 75vw}}</button>
+      <button class="zoom frame" type="button" data-reveal="pop" style="--d:2" {{zoom:image11.jpg}}>{{pic:image11.jpg;alt=41;sizes=(min-width: 768px) 32vw, 75vw}}</button>
+      <button class="zoom frame" type="button" data-reveal="pop" style="--d:3" {{zoom:image12.jpg}}>{{pic:image12.jpg;alt=41;sizes=(min-width: 768px) 32vw, 75vw}}</button>
     </div>
   </div>
   <button class="zoom event-photo" type="button" {{zoom:image13.jpg}}>
@@ -242,9 +240,9 @@
   </button>
 </section>
 
-<div class="wave wave-cream-white" aria-hidden="true">
-  {{drip:#FFE59A;53}}
-</div>
+<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 25 Q125 100 250 52 T500 55 T750 45 T1000 60 V100 H0Z"/>
+</svg>
 
 <!-- GELATO FLAVORS -->
 <section class="sec sec-white sec-flavors" id="flavors">
@@ -256,9 +254,9 @@
   </div>
 </section>
 
-<div class="wave wave-white-white" aria-hidden="true">
-  {{drip:#FFE59A;71}}
-</div>
+<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 25 Q125 100 250 52 T500 55 T750 45 T1000 60 V100 H0Z"/>
+</svg>
 
 <!-- 05 CONTACT -->
 <section class="sec sec-white sec-contact" id="contact">
@@ -267,6 +265,10 @@
   </svg>
   <div class="wrap split">
     <div class="col-text">
+  <svg class="smile" viewBox="0 0 240 155" aria-hidden="true">
+    <path d="M44 146 a76 76 0 0 1 152 0 M119 40 V9 M73 51 L60 26 M166 51 L182 26 M40 78 L17 61 M200 78 L222 61 M29 111 L5 106 M210 111 L234 106"/>
+    <path d="M83 111 q7 -14 15 0 M141 111 q7 -14 15 0 M105 128 q15 18 30 0"/>
+  </svg>
       <h2 class="sec-head" data-p="59" data-reveal style="--d:0">{{head:59}}</h2>
       <p class="sub-lead" data-p="60" data-reveal style="--d:1">{{p:60}}</p>
       <p data-p="61" data-reveal style="--d:2">{{p:61}}</p>
