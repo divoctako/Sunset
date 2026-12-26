@@ -115,6 +115,27 @@
   }
   gsap.registerPlugin(ScrollTrigger);
   const media = gsap.matchMedia();
+  // Defer the renderer and geometry until the original photo has painted.
+  media.add('(prefers-reduced-motion: no-preference)', () => {
+    const controller = new AbortController();
+    async function enhance() {
+      if (controller.signal.aborted || navigator.connection?.saveData || !window.WebGL2RenderingContext) return;
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
+      if (!context) return;
+      try {
+        const { mountSorbet } = await import('./sorbet.js');
+        if (!controller.signal.aborted) await mountSorbet(sun, canvas, context, controller.signal);
+      } catch (error) {
+        if (!controller.signal.aborted) console.warn('Orange sorbet: using the original photo.', error);
+      }
+    }
+    const start = () => requestAnimationFrame(() => requestAnimationFrame(enhance));
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true, signal: controller.signal });
+    return () => controller.abort();
+  });
+
   const title = hero.querySelector('h1');
   const original = title.textContent;
   const words = original.trim().split(' ').map(word => {
@@ -126,7 +147,7 @@
 
   media.add('(prefers-reduced-motion: no-preference) and (min-height: 650px)', () => {
     root.classList.add('cinema');
-    const intro = gsap.from(sun.querySelector('img'), {
+    const intro = gsap.from(sun.querySelector('.solar-body'), {
       y: innerHeight, duration: 1.4, ease: 'power3.out'
     });
     const exposure = hero.querySelector('.exposure');
@@ -140,15 +161,20 @@
         onUpdate: self => { if (self.progress > .02) intro.progress(1); }
       },
       onUpdate() {
-        const zoomed = this.progress() > .28;
+        const turn = Math.min(1, this.progress() / .54);
+        if (Number(sun.dataset.turn) !== turn) {
+          sun.dataset.turn = turn;
+          sun.dispatchEvent(new Event('sorbetturn'));
+        }
+        const zoomed = this.progress() > .16;
         controls.forEach(el => { el.inert = zoomed; });
         cups.inert = this.progress() < .78;
         exposure.style.pointerEvents = cups.inert ? 'none' : 'auto';
       }
     });
     shot.to(words, { x: i => (i ? 1 : -1) * innerWidth, duration: .44 }, .05)
-      .to([message, '.next'], { opacity: 0, y: -24, duration: .2 }, .08)
-      .to(sun, { scale: 4.5, duration: .42 }, .12)
+      .to([message, '.next'], { opacity: 0, y: -24, duration: .12 }, .04)
+      .to(sun, { scale: 4.5, duration: .38 }, .16)
       .to(exposure, { autoAlpha: 1, duration: .14 }, .44)
       .fromTo('.passion', { scale: 3 }, { scale: 1, duration: .2 }, .47)
       .fromTo(cups, { autoAlpha: 0, scale: 1.18 }, { autoAlpha: 1, scale: 1, duration: .22 }, .65)
@@ -172,7 +198,7 @@
   sun.disabled = !motion.matches;
   sun.addEventListener('click', () => {
     if (!motion.matches) return;
-    gsap.to(sun.querySelector('img'), {
+    gsap.to(sun.querySelector('.solar-body'), {
       scaleX: 1.08, scaleY: .87, transformOrigin: '50% 100%', duration: .38,
       yoyo: true, repeat: 1, ease: 'power2.inOut', overwrite: 'auto'
     });

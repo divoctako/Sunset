@@ -55,7 +55,12 @@ body { font: 500 clamp(17px, 1.2vw, 20px)/1.75 var(--font); color: var(--ink) }
   background: transparent; border: 0; padding: 0; position: relative; z-index: 2;
   width: min(63vw, 33svh, 340px); margin-top: -.9em; cursor: pointer; touch-action: pan-y;
 }
-.sun img, .reel img, .passion {
+.solar-body { position: relative; display: block; user-select: none }
+.solar-body canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.solar-body.rendered img { visibility: hidden }
+.sun:has(.rendered) { cursor: grab }
+.sun:has(.rendered):active { cursor: grabbing }
+.solar-body, .reel img, .passion {
   width: 100%; height: auto;
   filter: drop-shadow(-4px -6px 8px #fff8ee69) drop-shadow(0 20px 14px #4a1f0a30);
 }
@@ -92,7 +97,7 @@ body { font: 500 clamp(17px, 1.2vw, 20px)/1.75 var(--font); color: var(--ink) }
 .cinema .cups { position: absolute; inset: 0; visibility: hidden }
 .cinema .cups img { height: var(--screen); object-position: center }
 .cinema .sun { transform-origin: 50% 50% }
-.cinema .sun img { will-change: transform }
+.cinema .solar-body { will-change: transform }
 
 .showcase { --sky: #C9D3DE; --text: var(--ink); background: var(--sky); color: var(--text) }
 .captions {

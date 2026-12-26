@@ -41,7 +41,9 @@
       <div class="opening-shot">
         <h1 id="brand-title" data-p="0" lang="en">SUNSET GELATO </h1>
         <button class="sun" type="button" aria-label="Orange sorbet">
-          <img src="assets/flavors/org.webp" width="400" height="400" alt="" fetchpriority="high">
+          <span class="solar-body">
+            <img src="assets/flavors/org.webp" width="400" height="400" alt="" fetchpriority="high" draggable="false">
+          </span>
         </button>
         <div class="message">
           <p lang="en" data-p="1">It’s Happiness not Ice Cream </p>
@@ -88,6 +90,14 @@
   <button class="lb-close" type="button" aria-label="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="lb-stage"><img class="lb-img" alt=""></div>
 </dialog>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 <script defer src="main.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
